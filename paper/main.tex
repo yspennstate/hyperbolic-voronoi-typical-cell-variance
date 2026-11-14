@@ -19,7 +19,7 @@
 \title[Variance of the typical hyperbolic Poisson--Voronoi cell]{The variance of the typical cell of a hyperbolic
 Poisson--Voronoi tessellation at low intensity}
 \author{Yitzchak Shmalo}
-\address{Yitzchak Shmalo, Tel Aviv University and Heights Labs}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
 \email{yspennstate@gmail.com}
 \date{November 2026}
 \subjclass[2020]{60D05, 60G55, 52A55}
@@ -101,7 +101,7 @@ Carlo check (Section~\ref{sec:numerics}). The values increase by $(8/\pi)\log10$
 limit, the constant of Theorem~\ref{thm:coupling}.
 
 \begin{conjecture}\label{conj:rate}
-$\lambda V_2(\lambda)=\frac8\pi\log\frac1\lambda+C+o(1)$ as $\lambda\to0$, with $C\approx-6.84$.
+$\lambda V_2(\lambda)=\frac8\pi\log\frac1\lambda+C+o(1)$ as $\lambda\to0$, with $C$ close to $-6.84$ (a numerical estimate, Section~\ref{sec:numerics}).
 \end{conjecture}
 
 The two growth rates agree if the finite-intensity coupling matches the ideal one inside a window $W_U$ with $U$ of
@@ -152,8 +152,8 @@ Then $C_d$ has the law of the complement of $\bigcup\{B(x,\rho):(x,\rho)\in N,\ 
 half-balls of $N$ that do not contain $o$. In~\cite[Section~5.3]{DCELU}, $T_d(s)$ is the complement of the union of all
 the half-balls of $N$; in the natural coupling $C_d$ and $T_d(R_1)$ are built from the same $N$, so $T_d(R_1)\subset
 C_d$, and $T_d(R_1)$ uses the $\mathrm{Poisson}(\kappa m(A_o))=\mathrm{Poisson}(R_1)$ further half-balls that contain $o$.
-(The quantity $\kappa\rho^{1-2d}$ is the intensity $2(d-1)s\,c_d^{-1}\rho^{1-2d}$ of~\cite[(5.4)]{DCELU}; their $\varrho$
-is our $\rho$.)
+(The quantity $\kappa\rho^{1-2d}$ is the intensity $2(d-1)s\,c_d^{-1}\rho^{1-2d}$ of~\cite[(5.4)]{DCELU}, where the radius
+is written with another letter.)
 
 For $w\in\mathcal U_d$ put $I(w)=m(A_w\cap A_o)$. Since the boundaries of $A_w$ and $A_o$ are $m$-null,
 \begin{align*}
@@ -170,18 +170,18 @@ for every Borel set $W\subset\mathcal U_d$. The bracket is nonnegative because $
 \section{A coupling at positive intensity}\label{sec:finite}
 
 Fix $\lambda>0$ and let $X=X^{(\lambda)}$. Let $X_1$ be the point of $X$ closest to $o$, $r=d(o,X_1)$, and $B_o=
-B_{\HH}(o,r)$ the open hyperbolic ball. Write $\mathcal V(\varrho)=|S^{d-1}|\int_0^\varrho\sinh^{d-1}t\,dt$ for the
-volume of a hyperbolic ball of radius $\varrho$.
+B_{\HH}(o,r)$ the open hyperbolic ball. Write $\mathcal V(\tau)=|S^{d-1}|\int_0^\tau\sinh^{d-1}t\,dt$ for the
+volume of a hyperbolic ball of radius $\tau$.
 
 \begin{lemma}\label{lem:coupling}
-Let $\Pi_{\rm in}$ be, given $X$, a Poisson process of intensity $\lambda\vol$ on $B_o$, and $\Pi=(X\setminus\{X_1\})\cup
-\Pi_{\rm in}$. Let $C^\lambda$ be the cell of $X_1$ in $\mathrm{Vor}(X)$, that is the zero cell, and $T^\lambda$ the
+Let $\Pi_{\mathrm{in}}$ be, given $X$, a Poisson process of intensity $\lambda\vol$ on $B_o$, and $\Pi=(X\setminus\{X_1\})\cup
+\Pi_{\mathrm{in}}$. Let $C^\lambda$ be the cell of $X_1$ in $\mathrm{Vor}(X)$, that is the zero cell, and $T^\lambda$ the
 cell of $X_1$ in $\mathrm{Vor}(\{X_1\}\cup\Pi)$. Then
 \begin{enumerate}
-\item $T^\lambda\subset C^\lambda$;
-\item $\vol(T^\lambda)$ has the law of the volume of the typical cell of $\mathrm{Vor}(X^{(\lambda)})$;
-\item $\lambda V_d(\lambda)=\E\vol(C^\lambda\setminus T^\lambda)$;
-\item with $B_z=B_{\HH}(z,d(z,X_1))$,
+\item\label{lc:sub} $T^\lambda\subset C^\lambda$;
+\item\label{lc:law} $\vol(T^\lambda)$ has the law of the volume of the typical cell of $\mathrm{Vor}(X^{(\lambda)})$;
+\item\label{lc:var} $\lambda V_d(\lambda)=\E\vol(C^\lambda\setminus T^\lambda)$;
+\item\label{lc:prob} with $B_z=B_{\HH}(z,d(z,X_1))$,
 \[
 \Prob\bigl(z\in C^\lambda\setminus T^\lambda\bigm|X_1\bigr)=e^{-\lambda\vol(B_z\setminus B_o)}-e^{-\lambda\vol(B_z)}
 \quad\text{for every }z\in\HH^d .
@@ -191,7 +191,7 @@ cell of $X_1$ in $\mathrm{Vor}(\{X_1\}\cup\Pi)$. Then
 
 \begin{proof}
 (1) Adding nuclei can only shrink the cell of $X_1$. (2) Given $X_1$, the process $X\setminus\{X_1\}$ is a Poisson
-process of intensity $\lambda\vol$ on $\HH^d\setminus\overline{B_o}$, and $\Pi_{\rm in}$ is an independent Poisson
+process of intensity $\lambda\vol$ on $\HH^d\setminus\overline{B_o}$, and $\Pi_{\mathrm{in}}$ is an independent Poisson
 process of the same intensity on $B_o$. Hence, given $X_1$, $\Pi$ is a Poisson process of intensity $\lambda\vol$ on
 $\HH^d$; its conditional law does not depend on $X_1$, so $\Pi$ is independent of $X_1$. By the Mecke equation~\cite[Theorem~4.1]{LP}
 (Slivnyak's theorem), the typical cell is the cell of a fixed point $y$ in $\mathrm{Vor}(\{y\}\cup\Pi)$,
@@ -204,14 +204,14 @@ the invariance of the law of $X$ under $\iota_x$,
 &=\lambda\int_{\HH^d}\E\bigl[\vol(C_o(X\cup\{o\}))\mathbf 1\{x\in C_o(X\cup\{o\})\}\bigr]dx=\lambda\,\E V^2,
 \end{align*}
 so the zero cell has the size-biased law of the typical cell, as in Euclidean space~\cite[Section~10.4]{SW}. Hence
-$\E\vol(C^\lambda)=\lambda V_d(\lambda)+1/\lambda$ in $[0,\infty]$, while $\E\vol(T^\lambda)=1/\lambda$ by (2), and (1)
-gives (3). (4) Up to null events, $z\in C^\lambda$ if and only if $X\setminus\{X_1\}$
+$\E\vol(C^\lambda)=\lambda V_d(\lambda)+1/\lambda$ in $[0,\infty]$, while $\E\vol(T^\lambda)=1/\lambda$ by~\eqref{lc:law}, and~\eqref{lc:sub}
+gives~\eqref{lc:var}. (4) Up to null events, $z\in C^\lambda$ if and only if $X\setminus\{X_1\}$
 has no point in $B_z$, and $z\in T^\lambda$ if and only if $\Pi$ has no point in $B_z$. Given $X_1$ these events have
 probabilities $e^{-\lambda\vol(B_z\setminus B_o)}$ and $e^{-\lambda\vol(B_z)}$, and the second event is contained in the
 first.
 \end{proof}
 
-By (3), (4) and Tonelli's theorem,
+By parts~\eqref{lc:var} and~\eqref{lc:prob} of Lemma~\ref{lem:coupling} and Tonelli's theorem,
 \[
 \lambda V_d(\lambda)=\int_{\HH^d}\E\bigl[e^{-\lambda\vol(B_z\setminus B_o)}-e^{-\lambda\vol(B_z)}\bigr]\,dz .
 \]
@@ -228,11 +228,11 @@ Here $r=r(\lambda,s)\to\infty$ as $\lambda\to0$ for fixed $s$.
 
 \section{Passage to the limit}\label{sec:limit}
 
-We use two facts of hyperbolic geometry. First, $\mathcal V(\varrho)e^{-(d-1)\varrho}\to|S^{d-1}|2^{1-d}/(d-1)$ as
-$\varrho\to\infty$, so that
+We use two facts of hyperbolic geometry. First, $\mathcal V(\tau)e^{-(d-1)\tau}\to|S^{d-1}|2^{1-d}/(d-1)$ as
+$\tau\to\infty$, so that
 \begin{equation}\label{eq:ratio}
-\frac{\mathcal V(\varrho)}{\mathcal V(\varrho')}\to e^{(d-1)\delta}\qquad\text{whenever }\varrho,\varrho'\to\infty,\
-\varrho-\varrho'\to\delta .
+\frac{\mathcal V(\tau)}{\mathcal V(\tau')}\to e^{(d-1)\delta}\qquad\text{whenever }\tau,\tau'\to\infty,\
+\tau-\tau'\to\delta .
 \end{equation}
 Second, for a boundary point $\eta$ of $\mathcal U_d$ and a geodesic ray $t\mapsto c(t)$ from $o$ to $\eta$, the
 Busemann function $b_\eta(w)=\lim_{t\to\infty}\bigl(d(w,c(t))-t\bigr)$ exists, and in our coordinates
@@ -242,8 +242,9 @@ b_\infty(w)=-\log v,\qquad b_x(w)=\log\frac{|w-x|^2}{v\,(1+|x|^2)}\quad(x\in\R^{
 The first follows from $d((u,v),(0,e^t))=\operatorname{arccosh}\bigl(1+\frac{|u|^2+(v-e^t)^2}{2ve^t}\bigr)=t-\log
 v+o(1)$; the second follows from the first and an isometry of $\mathcal U_d$ fixing $o$ and sending $\infty$ to $x$,
 since horospheres centred at $x$ are the Euclidean spheres tangent to the boundary at $x$ (see~\cite[Section~4.6]{Rat}).
-The directions at $o$ correspond to boundary points: if $\omega$ is uniform on the unit sphere of $T_o\HH^d$, the
-endpoint $x(\omega)$ of the ray from $o$ in direction $\omega$ has density $c_d^{-1}(1+|x|^2)^{1-d}$ on $\R^{d-1}$
+The directions at $o$ correspond to boundary points: for a unit tangent vector $\omega$ at $o$, a direction, let
+$x(\omega)$ be the endpoint of the ray from $o$ in direction $\omega$. If $\omega$ is uniform on the unit sphere of
+$T_o\HH^d$, then $x(\omega)$ has density $c_d^{-1}(1+|x|^2)^{1-d}$ on $\R^{d-1}$
 \cite[Lemma~3.1]{DCELU}.
 
 \begin{lemma}\label{lem:limits}
@@ -258,16 +259,16 @@ Consequently $g_\lambda(w,s)\to e^{-s(v^{1-d}-I(w)/M)}-e^{-sv^{1-d}}$.
 Since $\lambda\mathcal V(r)=s$, $\lambda\vol(B_w)=s\,\mathcal V(d(w,\xi_s))/\mathcal V(r)$, and $d(w,\xi_s)-r\to
 b_\infty(w)=-\log v$ by~\eqref{eq:busemann}; \eqref{eq:ratio} gives the first limit.
 
-For the second, write a point of $B_o$ in geodesic polar coordinates about $o$ as $y=\exp_o(\varrho\omega)$ and put
-$t=\lambda\mathcal V(\varrho)\in(0,s)$. Then $\lambda\,dy=dt\,\sigma(d\omega)$ with $\sigma$ the uniform probability on
+For the second, write a point of $B_o$ in geodesic polar coordinates about $o$ as $y=\exp_o(\tau\omega)$ and put
+$t=\lambda\mathcal V(\tau)\in(0,s)$. Then $\lambda\,dy=dt\,\sigma(d\omega)$ with $\sigma$ the uniform probability on
 directions, and
 \[
 \lambda\vol(B_w\cap B_o)=\int_0^s dt\int\sigma(d\omega)\,\mathbf 1\{d(w,y)<d(w,\xi_s)\} .
 \]
-For fixed $\omega$ and $t\in(0,s)$, $\varrho=\mathcal V^{-1}(t/\lambda)\to\infty$ and $\varrho-r\to\frac1{d-1}\log
+For fixed $\omega$ and $t\in(0,s)$, $\tau=\mathcal V^{-1}(t/\lambda)\to\infty$ and $\tau-r\to\frac1{d-1}\log
 \frac ts$ by~\eqref{eq:ratio}, so
 \[
-d(w,y)-d(w,\xi_s)=\bigl(d(w,y)-\varrho\bigr)-\bigl(d(w,\xi_s)-r\bigr)+(\varrho-r)\ \to\ b_{x(\omega)}(w)+\log
+d(w,y)-d(w,\xi_s)=\bigl(d(w,y)-\tau\bigr)-\bigl(d(w,\xi_s)-r\bigr)+(\tau-r)\ \to\ b_{x(\omega)}(w)+\log
 v+\frac1{d-1}\log\frac ts .
 \]
 For fixed $\omega$ the limit is strictly increasing in $t$, so it vanishes on a null set of $(t,\omega)$, and the
@@ -317,7 +318,7 @@ I(u,v)=\frac1{2d-2}\int_{\R^{d-1}}\max\bigl(|u-x|^2+v^2,\ |x|^2+1\bigr)^{1-d}dx 
 \[
 L_d=\frac1{2d-2}\int_{\R^{d-1}}\max(|y-e|^2,|y|^2)^{1-d}dy=\frac{2^{d-1}\pi^{(d-2)/2}\,\Gamma(d/2)}{(d-1)^2\,\Gamma(d-1)}
 \]
-for any unit vector $e$.
+for every unit vector $e$.
 \end{enumerate}
 \end{lemma}
 
@@ -357,9 +358,9 @@ every $v$ by Lemma~\ref{lem:I}(3), so by dominated convergence
 \[
 |u|^{d-1}J(u)\to\frac{L_d}M\int_0^\infty\frac{v^{d-2}\,dv}{(1+v^{d-1})^2}=\frac{L_d}{(d-1)M}.
 \]
-Since $J$ is bounded (Lemma~\ref{lem:I}(1)) and radial,
+Since $J$ is bounded (Lemma~\ref{lem:I}(1)) and radial, the integral over $\{|u|<1\}$ is finite and
 \[
-\int_{|u|<U}J(u)\,du=O(1)+|S^{d-2}|\int_1^U\rho^{d-2}J(\rho e)\,d\rho=\frac{|S^{d-2}|L_d}{(d-1)M}\log U+o(\log U).
+\int_{|u|<U}J(u)\,du=\int_{|u|<1}J(u)\,du+|S^{d-2}|\int_1^U R^{d-2}J(Re)\,dR=\frac{|S^{d-2}|L_d}{(d-1)M}\log U+o(\log U).
 \]
 Inserting $|S^{d-2}|=2\pi^{(d-1)/2}/\Gamma(\frac{d-1}2)$, $M=\pi^{(d-1)/2}\Gamma(\frac{d-1}2)/(2(d-1)\Gamma(d-1))$ (Lemma
 \ref{lem:measures}) and $L_d$ from Lemma~\ref{lem:I}(3) gives $\theta_d$.
@@ -378,6 +379,8 @@ consistent with a finite limit near $0.68542$.
 
 \section{Numerics in the plane}\label{sec:numerics}
 
+This section computes $\lambda V_2(\lambda)$ from an exact integral formula and checks the values by Monte Carlo.
+
 \subsection{An integral formula}
 Let $d=2$. By the Mecke equation, $\E\vol(C^\lambda)=\int_{\HH^2}\Prob(o\sim x)\,dx$, where $o\sim x$ means that $o$ and
 $x$ have the same nearest point of $X$, and
@@ -386,7 +389,7 @@ $x$ have the same nearest point of $X$, and
 \frac1\lambda=\int_{\HH^2}e^{-\lambda\vol(B_\HH(o,|x|))}\,dx ,
 \]
 $|y|=d(o,y)$. Change to the area variables $t=\lambda\mathcal V(|x|)$ and $s=\lambda\mathcal V(|y|)$, with
-$\mathcal V(\varrho)=2\pi(\cosh\varrho-1)$. The integrand depends on $x$ only through $|x|$, and
+$\mathcal V(\tau)=2\pi(\cosh\tau-1)$. The integrand depends on $x$ only through $|x|$, and
 \[
 \lambda^2V_2(\lambda)=\int_0^\infty\bigl(p(t)-e^{-t}\bigr)dt,\qquad p(t)=\frac1\pi\int_0^\infty ds\int_0^\pi
 e^{-\lambda(\mathcal V(a)+\mathcal V(b)-\ell)}\,d\phi ,
@@ -399,7 +402,7 @@ triangle $oxy$ at $o,x,y$.
 \subsection{Quadrature}
 We integrated with Gauss--Legendre rules on geometric pieces of ratio $2$: $t$ from $10^{-4}\min(1,\lambda)$ to
 $\max(80,400/\lambda)$, $s$ from $10^{-4}\min(1,\lambda)$ to $80$, and $\phi$ from $10^{-4}\min(1,\sqrt\lambda)$ to
-$\pi$, with $12$ and with $18$ nodes per piece. The geometry is evaluated without cancellation: $\cosh b-1=2\sinh^2
+$\pi$, with $12$ and with $18$ points per piece. The geometry is evaluated without cancellation: $\cosh b-1=2\sinh^2
 \frac{a-r}2+2\sinh a\sinh r\sin^2\frac\phi2$, with $r=|x|$, and the angles at $x$ and $y$ are computed with the two-argument
 arctangent from $\tan\beta=\sinh a\sin\phi/(\sinh(r-a)+2\cosh r\sinh a\sin^2\frac\phi2)$ and the same formula with $a$
 and $r$ exchanged. On $400$ random triangles with sides up to $24$ and angles down to $10^{-9}$, the area of
@@ -407,8 +410,9 @@ $B_\HH(o,a)\cup B_\HH(x,b)$ computed this way agrees with a $60$-digit evaluatio
 error of $2\times10^{-15}$. The long range in $t$ is needed: two points at area distance $t$ share a
 cell when a point of $X$ lies near their midpoint and the two discs of radius about half their distance are empty,
 which costs about $2\sqrt{\pi\lambda t}$, so $p(t)$ has a tail out to $t$ of order $1/\lambda$. At $\lambda=10^{-4}$,
-$73\%$ of $\int p$ comes from $t>80$. Table~\ref{tab:values} lists the results with $18$ nodes. Changing $12$ to $18$
-nodes moves $\lambda^2V_2$ by at most $10^{-9}$, and by at most $4\times10^{-14}$ for $\lambda\le10^{-3}$.
+$73\%$ of $\int p$ comes from $t>80$. Table~\ref{tab:values} lists the results with $18$
+points. Changing $12$ to $18$
+points moves $\lambda^2V_2$ by at most $10^{-9}$, and by at most $4\times10^{-14}$ for $\lambda\le10^{-3}$.
 
 \begin{table}[tbp]
 \centering
@@ -534,14 +538,17 @@ Symbol & Meaning & First appears\\
 $X^{(\lambda)}$, $V$, $V_d(\lambda)$ & Poisson process of intensity $\lambda\vol$, typical cell volume, its variance & Section~\ref{sec:intro}\\
 $C_d$, $T_d(R_1)$, $R_1$ & ideal zero cell, its stationary companion, the $\mathrm{Exp}(1)$ variable coupling them & Section~\ref{sec:intro}, \ref{sec:setting}\\
 $\mathcal U_d$, $w=(u,v)$, $o$ & upper half-space model, a point, the origin $(0,1)$ & Section~\ref{sec:setting}\\
+$\HH^d$, $\mu$ & hyperbolic space of curvature $-1$, the intensity $\lambda^{d-1}$ of the other normalization & Section~\ref{sec:intro}\\
+$N$ & Poisson process of half-balls, intensity $\kappa m$ & Section~\ref{sec:setting}\\
 $B(x,\rho)$, $m$, $A_w$ & boundary half-ball, the measure $\rho^{1-2d}dx\,d\rho$, half-balls containing $w$ & Section~\ref{sec:setting}\\
 $c_d$, $M$, $\kappa$ & $2^{1-d}|S^{d-1}|$, $m(A_o)=c_d/(2d-2)$, $R_1/M$ & Section~\ref{sec:setting}\\
 $I(w)$ & $m(A_w\cap A_o)$ & \eqref{eq:coupling-integral}, \eqref{eq:I}\\
 $W_U$ & the window $\{|u|<U\}$ & Theorem~\ref{thm:coupling}\\
 $\theta_d$, $L_d$, $K_d$ & growth constant, limit and bound for $|u|^{d-1}I$ & Theorem~\ref{thm:coupling}, Lemma~\ref{lem:I}\\
 $X_1$, $r$, $B_o$, $B_z$ & nearest point to $o$, its distance, the balls of Lemma~\ref{lem:coupling} & Section~\ref{sec:finite}\\
-$C^\lambda$, $T^\lambda$, $\Pi_{\rm in}$ & zero cell, coupled typical cell, the added process & Lemma~\ref{lem:coupling}\\
-$\mathcal V(\varrho)$, $s$, $\xi_s$ & ball volume, $\lambda\mathcal V(r)$, the fixed position of $X_1$ & Section~\ref{sec:finite}\\
+$C^\lambda$, $T^\lambda$, $\Pi_{\mathrm{in}}$ & zero cell, coupled typical cell, the added process & Lemma~\ref{lem:coupling}\\
+$\mathcal V(\tau)$, $s$, $\xi_s$ & ball volume, $\lambda\mathcal V(r)$, the fixed position of $X_1$ & Section~\ref{sec:finite}\\
+$g_\lambda(w,s)$ & integrand of \eqref{eq:finite-integral} & Section~\ref{sec:finite}\\
 $b_\eta$ & Busemann function & \eqref{eq:busemann}\\
 $J(u)$, $a$, $\varepsilon$ & inner integral of the coupling volume and its ingredients & Section~\ref{sec:coupling}\\
 $p(t)$, $\ell$ & $\Prob(o\sim x)$ at area distance $t$, lens area & Section~\ref{sec:numerics}\\
@@ -558,7 +565,7 @@ Probab. \textbf{31} (2026), 1--12, \doi{10.1214/26-ECP815}.
 on hyperbolic spaces}, Ann. Probab. \textbf{54} (2026), no.~2, 846--891, \doi{10.1214/25-AOP1781};
 \arxiv{2303.16831}.
 \bibitem{DT} M.~D'Achille and C.~Th\"ale, \emph{Face volume densities of positive-intensity and ideal Poisson--Voronoi
-tessellations in hyperbolic spaces}, \arxiv{2606.26049}, 2026.
+tessellations in hyperbolic spaces}, preprint, 2026, \arxiv{2606.26049}.
 \bibitem{FMW} M.~Fraczyk, S.~Mellick and A.~Wilkens, \emph{Poisson--Voronoi tessellations and fixed price in higher rank},
 Ann. of Math., to appear, \arxiv{2307.01194}, 2023.
 \bibitem{Gilbert} E.~N.~Gilbert, \emph{Random subdivisions of space into crystals}, Ann. Math. Statist. \textbf{33}
@@ -574,10 +581,11 @@ Proc. Amer. Math. Soc. \textbf{154} (2026), no.~4, 1589--1596, \doi{10.1090/proc
 \bibitem{SW} R.~Schneider and W.~Weil, \emph{Stochastic and Integral Geometry}, Springer, 2008,
 \doi{10.1007/978-3-540-78859-1}.
 \bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
-\url{https://github.com/yspennstate/math-brain-public}.
+\url{https://github.com/yspennstate/math-brain-public/tree/8c9a6bd478c4ec4082347151b7ae16db50c917dd}.
 \bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
-October 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+October 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24},
+\doi{10.5281/zenodo.24150837}.
 \bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
-\url{https://github.com/yspennstate/brain-framework-public}.
+\url{https://github.com/yspennstate/brain-framework-public/tree/5629e644cdd510173ae97e9aa92642dabd22dc57}.
 \end{thebibliography}
 \end{document}
